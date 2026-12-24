@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Git and GitHub From Zero: A Working Guide for Data Engineers</title>
+<style>
+  :root{
+    --ink:#1c2128;
+    --muted:#5b6573;
+    --line:#e3e8ef;
+    --accent:#c2410c;
+    --accent-soft:#ffe2cc;
+    --code-bg:#f4f6f9;
+    --hi:#ffe9a8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#f7f8fa;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.72;
+  }
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+    background:#fff;
+    padding:64px 56px 80px;
+    box-shadow:0 0 0 1px rgba(28,33,40,.05),0 12px 40px rgba(28,33,40,.06);
+  }
+  header{border-bottom:2px solid var(--line);padding-bottom:28px;margin-bottom:8px;}
+  .kicker{
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin:0 0 14px;
+  }
+  h1{
+    font-size:38px;line-height:1.2;letter-spacing:-.5px;margin:0 0 18px;font-weight:800;
+  }
+  .standfirst{
+    font-size:18.5px;color:var(--muted);margin:0;
+  }
+  .standfirst em{font-style:normal;background:linear-gradient(transparent 58%, var(--hi) 58%);padding:0 2px;}
+  h2{
+    font-size:25px;line-height:1.3;margin:52px 0 4px;letter-spacing:-.2px;font-weight:700;
+  }
+  .stamp{
+    font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;
+    margin:0 0 16px;padding-top:6px;border-top:1px solid var(--line);
+  }
+  h3{font-size:18px;margin:28px 0 6px;font-weight:700;}
+  p{margin:0 0 18px;}
+  strong{font-weight:700;}
+  .hl{
+    font-weight:600;
+    background:linear-gradient(transparent 60%, var(--accent-soft) 60%);
+    padding:0 2px;
+  }
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:.9em;
+    background:var(--code-bg);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1px 5px;
+  }
+  pre{
+    background:var(--code-bg);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:6px;
+    padding:16px 18px;
+    overflow-x:auto;
+    font-size:14.5px;
+    line-height:1.65;
+    margin:0 0 20px;
+  }
+  pre code{background:none;border:0;padding:0;font-size:inherit;}
+  pre.err{border-left-color:#b42318;color:#7a271a;}
+  em{font-style:italic;color:#3f4855;}
+  table{
+    width:100%;border-collapse:collapse;margin:0 0 22px;font-size:15.5px;
+  }
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#f4f6f9;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  ol,ul{margin:0 0 20px;padding-left:24px;}
+  li{margin:0 0 9px;}
+  .callout{
+    background:#fffaf0;
+    border:1px solid #f3e0b5;
+    border-left:3px solid #d9a441;
+    border-radius:6px;
+    padding:16px 20px;
+    margin:0 0 22px;
+  }
+  .callout p:last-child{margin-bottom:0;}
+  .site{
+    background:#f7f8fa;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:28px 30px;
+    margin:28px 0;
+  }
+  .site h3{margin-top:0;}
+  .site p:last-child{margin-bottom:0;}
+  hr{border:0;border-top:1px solid var(--line);margin:44px 0;}
+  footer{
+    margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--muted);
+  }
+  @media (max-width:640px){
+    .wrap{padding:36px 22px 52px;}
+    h1{font-size:29px;}
+    h2{font-size:21px;}
+    body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">Git &amp; GitHub Tutorial</p>
+  <h1>Git and GitHub From Zero: A Working Guide for Data Engineers</h1>
+  <p class="standfirst">Based on the video <em>Complete Git and GitHub Tutorial For Data Engineers [2025]</em> by Ansh Lamba, which runs about 4 hours 10 minutes. Timestamps below point to the matching chapter in the video.</p>
+</header>
+
+<p>Git is not a skill you can skip because your domain is data. The instructor opens with a blunt argument: a company hiring a developer is hiring someone who will work in a collaboration zone where many developers touch the same code. SQL, Python, or Spark skill sets the interview agenda, but <span class="hl">Git is what decides whether you can actually work inside that team</span>. It is the one tool that is independent of your domain and your experience level. The tutorial promises to start at zero and still reach merge conflicts, rebasing, reflog, stashing, cherry-picking, and pushing to GitHub.</p>
+
+<p>This guide follows the same route, keeping the commands, the reasoning, and the failure modes together.</p>
+
+<h2>1. Setting up the workshop</h2>
+<p class="stamp">0:04:56</p>
+
+<p>Two downloads are needed: a code editor and Git itself.</p>
+
+<p>VS Code is the choice here because it is widely adopted, cross-platform, and holds both your files and a terminal in one window. At this stage <span class="hl">no interpreter is required</span>, because the whole course deliberately works with plain text files. The reasoning is worth remembering: if you learn Git with a Python file, your attention splits between Git and Python syntax. With text files, Git has your full attention, and the same commands transfer unchanged to any language later.</p>
+
+<p>When installing Git on Windows, three installer screens matter:</p>
+<ul>
+  <li>Tick the option that adds the Git Bash profile to Windows Terminal.</li>
+  <li>Choose <strong>“Use Visual Studio Code as Git’s default editor”</strong>. The default is a terminal editor, and opening a commit message in an unfamiliar screen is a needless obstacle.</li>
+  <li>The rest of the prompts can be accepted as they are.</li>
+</ul>
+
+<p>Git Bash is described as a good terminal for Git, but the course uses PowerShell, mostly because it lives inside VS Code where your files are visible. On macOS, the built-in terminal is fine. Then create an empty folder, open it in VS Code through File &gt; Open Folder, and install one extension called <span class="hl">Git Graph</span>. It draws your commits as a branching diagram, which is the fastest way to see what the commands do. It is a visual aid, not a requirement.</p>
+
+<h2>2. The mental model: a time machine for code</h2>
+<p class="stamp">0:14:05</p>
+
+<p>The book definition says Git is a version control system. The video replaces it with something more useful: <span class="hl">Git is a time machine for your code</span>.</p>
+
+<p>The analogy is a video game save point. You come back from work, write code, reach a point where you are “done until here”, and save. Tomorrow you continue from that save. Git calls that save a <strong>commit</strong>. If tomorrow you discover that what you did today was wrong, you can travel back to the earlier commit. If you made something unexpectedly good, you can also return forward. That going back and forth is the entire source of the “version control” name.</p>
+
+<p>Git was released around 2005. It was not the first version control tool, but it was open source and it solved problems that expensive commercial tools had left unsolved, which is why it became the default. Note the distinction that the video repeats often: <span class="hl">Git is the software running on your machine. GitHub is a managed platform that hosts Git repositories online.</span> Azure DevOps, GitLab, and similar services work the same way underneath. Understand Git, and the platforms become small details.</p>
+
+<p>A <strong>repository</strong> is the next word to demystify. It is a project folder tracked by Git, no more and no less. People shorten it to “repo” because it sounds better. A folder becomes a repository when Git’s history is inside it. That history is why a repo can live locally or remotely on GitHub, and why it can hold code, documentation, and the full record of every change.</p>
+
+<p>Two properties are worth writing down as notes:</p>
+<ul>
+  <li>Git tracks changes made to your code and lets you return to older versions.</li>
+  <li>Git lets several people work in the same project without trampling each other’s work, because each person works in an isolated environment.</li>
+</ul>
+
+<h2>3. Your first repository</h2>
+<p class="stamp">0:32:20</p>
+
+<p>The first command anyone should run in a project folder is a status check:</p>
+<pre><code>git status</code></pre>
+<p>In an empty folder the answer is that this is not a Git repository. That is expected, and it is the ground truth to check against later.</p>
+
+<p>Before initialising anything, tell Git who you are. These two commands are run with <code>--global</code>, so they are stored once for your whole system and every future repository picks them up:</p>
+<pre><code>git config --global user.email "you@example.com"
+git config --global user.name "Your Name"</code></pre>
+
+<p>This identity is attached to every commit so that other people can see who made it. The practical tip from the video: keep the username part of your email the same as the GitHub username you plan to create, because it reduces friction later.</p>
+
+<p>Now the one-step conversion:</p>
+<pre><code>git init</code></pre>
+
+<p>A hidden <code>.git</code> folder appears. It is the backbone of the repository, the database that stores every version, and it is the first thing <code>git init</code> creates. It stays hidden because VS Code excludes it by default; the setting lives in settings under “exclude”, and removing the entry makes the folder visible. The instructor’s advice is to <span class="hl">look at it once, then never touch it</span>. Everything you need to inspect is available through Git commands.</p>
+
+<p>One quirk confuses almost every beginner. Right after <code>git init</code>, <code>git status</code> says you are on branch master, yet <code>git branch</code> prints nothing. The reason: <span class="hl">a branch is not registered until it has at least one commit</span>. This is why real repositories begin with an “initial commit”. The tutorial creates <code>readme.md</code>, then runs:</p>
+<pre><code>git add .
+git commit -m "initial commit"</code></pre>
+
+<p>Only then does <code>git branch</code> answer “master”, and only then does Git Graph show a first node with a commit ID, timestamp, author, and message. Every branch created after this point is registered automatically, because the parent branch already exists. If your Git version says <code>main</code> instead of <code>master</code>, there is no difference in behaviour; the newer name is <code>main</code>.</p>
+
+<h2>4. Three areas, three file states</h2>
+<p class="stamp">0:50:54</p>
+
+<p>This is the section that makes the rest of Git predictable.</p>
+
+<table>
+  <thead><tr><th>Area</th><th>What happens there</th></tr></thead>
+  <tbody>
+    <tr><td>Working directory</td><td>You create and edit files. Git does not know about the changes yet.</td></tr>
+    <tr><td>Staging area</td><td>You select what goes into the next snapshot. This is the “picture” of the current state.</td></tr>
+    <tr><td>Repository</td><td>The snapshot is committed and stored permanently in <code>.git</code>.</td></tr>
+  </tbody>
+</table>
+
+<p>The teaching analogy is copy and paste. Selecting three files and pressing Ctrl+C is the staging step: you decide which files travel. Ctrl+V, here <code>git commit</code>, is the transfer into the repository. You can stage one file, several files, or everything, and staged content is not the same thing as saved content until the commit exists.</p>
+
+<p>File states follow from the same three areas:</p>
+<ul>
+  <li><strong>Untracked (U)</strong> is a brand new file. Git sees that it exists but does not follow it.</li>
+  <li><strong>Modified (M)</strong> is a file Git already tracks that you have changed since the last commit. It is no longer “untracked” because Git is already watching it; only the new changes are unknown to Git.</li>
+  <li><strong>Staged (A, added)</strong> means the change is in the staging area, waiting for a commit.</li>
+  <li><strong>Committed</strong> means the snapshot is stored in the repository with an ID and a message.</li>
+</ul>
+
+<p>The commands are short:</p>
+<pre><code>git add data_ingestion.txt     # stage one file
+git add .                      # stage every changed file
+git commit -m "ingest data"
+git status</code></pre>
+
+<p>The video also shows a terminal trick that is not a Git command at all, <code>echo "text" &gt; file.txt</code>, because beginners see it in other people’s demos. When two files were staged together they produced <span class="hl">one commit</span>, not two, which is the practical reason to bundle related changes.</p>
+
+<p>Two habits are recommended for commit messages. Keep them short, a phrase of a few words, and <span class="hl">write them in the simple present tense</span>, as an instruction to Git: “ingest data”, “fix bug”, “add silver folder”. There is no hard rule, but the history becomes far easier to read.</p>
+
+<p>If you forget <code>-m</code>, Git opens your configured editor and waits for you to write the message, save, and close the tab. The commit then completes. That is exactly why VS Code was set as the default editor at the start.</p>
+
+<h2>5. HEAD and reading history</h2>
+<p class="stamp">1:18:34</p>
+
+<p>When you inspect a commit, Git Graph says the commit “is included in HEAD”. HEAD is simply <span class="hl">the latest commit on the branch you are currently on</span>. Its importance appears the moment you create branches: by default, every new branch starts from the HEAD of the current branch.</p>
+
+<p>To read the history:</p>
+<pre><code>git log
+git log --oneline</code></pre>
+
+<p>The plain <code>git log</code> output is long and hard to scan. <code>--oneline</code> shows a short commit ID and the message, which is readable. Six or seven characters of the hash are enough to identify a commit uniquely, so the full 40-character ID is rarely needed. <code>git log</code> lists the newest commit at the top, and the very first commit at the bottom. If a long log freezes the terminal, press <code>q</code>.</p>
+
+<h2>6. .gitignore and .gitkeep</h2>
+<p class="stamp">1:27:34</p>
+
+<p>This is the part that separates people who memorised three commands from people who understand Git.</p>
+
+<p>Inside a real project you will have files that must never be published: <code>api_secrets.txt</code>, the <code>.env</code> file that holds API keys, and later a <code>bronze</code> data folder. Tracking them is dangerous, especially because a single mistaken <code>git add .</code> is enough to push secrets to a public repository. Ignoring them by typing every filename into <code>git add</code> does not scale.</p>
+
+<p>The solution is a file named <code>.gitignore</code>, created at the <span class="hl">root of the repository, next to <code>.git</code></span>:</p>
+<pre><code>.env
+api_secrets.txt
+bronze/</code></pre>
+
+<p>After that, <code>git status</code> no longer lists those files and <code>git add .</code> will not pick them up. The <code>.gitignore</code> file itself should be committed, because it contains only names, not secrets, and it protects everyone who clones the repository. A trailing slash marks an entire folder.</p>
+
+<p>There is a second, less obvious rule. <span class="hl">Git does not track empty folders.</span> An empty <code>bronze</code> folder does not even appear in <code>git status</code>. That is usually welcome, since data folders should be ignored, but sometimes a folder is part of the skeleton of a project that you want others to receive. The trick is to place a small hidden file inside it:</p>
+<pre><code>touch silver/.gitkeep</code></pre>
+
+<p>Git tracks the placeholder file, and the folder travels with the repository even while it contains nothing else.</p>
+
+<h2>7. Branches: the heart of Git</h2>
+<p class="stamp">1:43:37</p>
+
+<p>Working directly on <code>master</code> is fine only when you are the only developer. Add two teammates and the model breaks, because three people cannot edit one branch at the same time without stepping on each other. A <strong>branch</strong> is an isolated line of work created from the HEAD of the current branch. That starting point is the <em>ancestor commit</em>, and the branch inherits every commit before it.</p>
+
+<p>The lifecycle the video draws out:</p>
+<ol>
+  <li>Start on <code>master</code> and create a feature branch. Two developers can now work in parallel with no waiting.</li>
+  <li>Each commit on the feature branch is invisible to <code>master</code>. Master has zero knowledge of it.</li>
+  <li>Master keeps moving with its own commits.</li>
+  <li>When the work is ready, merge the feature branch. A merge creates one extra commit, the <span class="hl">merge commit</span>, that represents all the work brought in.</li>
+</ol>
+
+<p>Useful commands, shown older and newer in parallel:</p>
+<pre><code>git branch                       # list branches
+git switch master                # move to a branch (verify before branching)
+git switch -c feature_1          # create and switch (modern)
+git checkout -b feature_1        # create and switch (older, still common)</code></pre>
+
+<p><code>git switch</code> arrived in 2019 to do one job: move between branches. <code>git checkout</code> is a heavy command that can also create branches and restore files, which is why the newer dedicated command exists. Both still work.</p>
+
+<p>One habit the instructor insists on: always run <code>git switch master</code> first, even when you think you are already there, because <code>git switch -c</code> builds the new branch from wherever HEAD currently points.</p>
+
+<p>The isolation is easy to verify. Switch to the feature branch, modify a file, commit, then <code>git switch master</code>: the file on disk reverts to its original content. Switch back, and your change returns. HEAD’s position in Git Graph follows you, which also shows why two branches at the same commit are simply two labels on the same node.</p>
+
+<div class="callout">
+  <p><strong>A note the video makes deliberately:</strong> more errors mean more proficiency. Git is learned by breaking things in a safe repository and then repairing them.</p>
+</div>
+
+<h2>8. Merging</h2>
+<p class="stamp">2:13:09</p>
+
+<p>You merge into the branch that should receive the work, so first move to it, then name the branch to bring in:</p>
+<pre><code>git switch master
+git merge feature_lamba_1 -m "merge feature_lamba_1"</code></pre>
+
+<p>There are two kinds of result.</p>
+<ul>
+  <li><strong>Fast-forward merge.</strong> Master has not moved since the branch was created. Git simply slides the master label forward, no merge commit is created, and the history stays a straight line.</li>
+  <li><strong>Three-way merge (non fast-forward).</strong> Master has its own new commits. Git needs a merge commit to join the two lines, and it uses the common ancestor as the third reference point. If you omit <code>-m</code>, Git opens the editor for the merge message.</li>
+</ul>
+
+<p>With no overlapping files, this runs cleanly. Merging two feature branches touched different files, <code>data_ingest.txt</code> and <code>iot_data_ingestion.txt</code>, so Git combined them without asking anything.</p>
+
+<h2>9. Merge conflicts, and the reason they happen</h2>
+<p class="stamp">2:20:28</p>
+
+<p>A conflict appears when two branches change the same file in ways Git cannot reconcile. The video explains it with a versioned file: at the ancestor commit the file was version 0. Master changes it to version 1 with one wording, and the feature branch, working from that same version 0, produces its own version 1. Git will not pick a winner, because either choice discards someone’s work.</p>
+
+<p>A subtler point catches people out. <span class="hl">A conflict can occur even when you never edited the same line</span>, as long as both branches modified the same file, because each branch carries a full new version of that file.</p>
+
+<p>Git reports the conflict and marks the file. Three things can happen next.</p>
+<ul>
+  <li><strong>Abort the merge</strong> if the branch is not needed after all:</li>
+</ul>
+<pre><code>git merge --abort</code></pre>
+<ul>
+  <li><strong>Resolve in the VS Code merge editor.</strong> It shows incoming changes, current changes, and a result pane, with buttons to accept incoming, accept current, accept both, or remove either side.</li>
+  <li><strong>Resolve manually inside the file.</strong> Git writes markers that show <code>current</code> (your branch) and <code>incoming</code> (the branch being merged). You delete the markers, decide what the final version should be, and save.</li>
+</ul>
+
+<p>The final version is entirely your decision: keep master’s text, keep the branch’s text, keep both, or write something new. The flow after resolving is non-negotiable:</p>
+<pre><code>git add .
+git commit -m "conflict resolved"</code></pre>
+
+<p>Git will keep saying “all conflicts fixed but you are still merging” until that commit exists. Only then does the merge commit appear in the graph.</p>
+
+<h2>10. Rebase</h2>
+<p class="stamp">2:46:21</p>
+
+<p>Rebase has a reputation for being scary. The concept is mild: instead of joining two lines with a merge commit, <span class="hl">rebase moves the base of your branch to the tip of another branch</span>, replaying your commits on top of it. Commits that used to sit on the old ancestor now sit on the new one.</p>
+<pre><code>git switch rebase_feature
+git rebase master</code></pre>
+
+<p>The payoff appears at merge time. After rebasing, <code>git merge</code> becomes a fast-forward, no merge commit is created, and the graph is a straight line, which many teams prefer for readability. This is why rebase plus fast-forward merge is a common combination. Conflicts during a rebase are resolved exactly as merge conflicts are.</p>
+
+<h2>11. Time travel: reflog and reset</h2>
+<p class="stamp">2:58:44</p>
+
+<p>Deleting a file by accident and committing the deletion is a perfect use case for going back.</p>
+<pre><code>git reflog
+git reset --hard HEAD~1
+git reset --hard &lt;commit-id&gt;</code></pre>
+
+<p><code>git reflog</code> is the command to learn for this, slightly different from <code>git log</code>: each entry shows where HEAD was, labelled <code>HEAD~0</code>, <code>HEAD~1</code>, <code>HEAD~2</code> and so on, counting backwards from the current position. The older <code>@{1}</code> style notation is deprecated in newer Git versions and now produces an error, so notes written for older tutorials will not work.</p>
+
+<p>Two cautions from the video. The numbering is dynamic: as HEAD moves, what was <code>HEAD~1</code> can become <code>HEAD~2</code>, which is why <span class="hl">the commit ID is the recommended way to travel</span>, since an ID is a stable source of truth. And <code>git reset --hard</code> discards the working state at that point, so use it when the goal is genuinely to return to a known commit, not to tidy up loose changes.</p>
+
+<p>With no arguments, <code>git reset</code> does something gentler: it unstages the staging area and leaves the changes in the working directory, where they can be edited or discarded.</p>
+
+<h2>12. git diff</h2>
+<p class="stamp">3:09:32</p>
+
+<p><code>git diff</code> reports the difference between two things, and which two things matters.</p>
+<pre><code>git diff            # working directory versus staging area
+git diff --staged   # staging area versus the last commit</code></pre>
+
+<p>The output looks like <code>@@ -1,6 +1,6 @@</code> with minus and plus lines. Minus marks the source version, plus marks the destination version; the sign does not mean deletion or addition in the sense of losing work. Seeing your change listed before <code>git add</code> confirms it is saved but not yet staged.</p>
+
+<h2>13. Cherry-pick</h2>
+<p class="stamp">3:12:33</p>
+
+<p>The instructor admits he assumed cherry-picking was an internal term at his first company, because nobody teaches it, yet it appears constantly in real jobs.</p>
+
+<p>The scenario: a feature branch has two commits, one urgent bug fix and one larger piece of development still in progress. Merging the branch brings both. <span class="hl">Cherry-pick takes one commit by its ID and applies it on top of your current branch</span>:</p>
+<pre><code>git switch master
+git cherry-pick a4ef7c56</code></pre>
+
+<p>The replayed commit receives a <span class="hl">new commit ID</span>, because it now has a different parent; only the changes travel. If you pick several commits, list them in the order they were originally made, since the same file edited twice out of order can produce a conflict. The classic use case is promoting a hotfix from one environment to production without dragging the rest of the branch along.</p>
+
+<h2>14. Stashing</h2>
+<p class="stamp">3:23:56</p>
+
+<p>Picture the situation. You are deep in unfinished development on a <code>dev_1</code> branch, the code is untested, and your manager calls with a production bug that must be fixed now. You try to switch branches:</p>
+<pre class="err"><code>error: Your local changes to the following files would be overwritten by checkout.
+Please commit your changes or stash them before you switch branches.</code></pre>
+
+<p>Committing is wrong, because the work is half-finished. <span class="hl">A stash is a temporary storage location</span> for changes that are not ready to commit:</p>
+<pre><code>git stash push -m "my development paused"
+git switch master          # fix the bug, commit it
+git switch dev_1
+git stash list
+git stash apply
+git stash pop</code></pre>
+
+<p>After stashing, the working directory is clean and you can switch freely. <code>git stash list</code> shows each stash with its message, branch, and index, newest on top, like a stack. <code>git stash apply</code> restores the changes and keeps the stash; <code>git stash pop</code> restores and removes it. The stash belongs to the repository rather than to a branch, so it is available from anywhere inside that repository. Applying will be blocked if it would overwrite current work, which is a guardrail rather than an error to fight.</p>
+
+<p>One shell detail that trips up many people: special characters such as <code>@</code> and braces must be wrapped in quotes, for example <code>git stash apply "stash@{0}"</code>.</p>
+
+<h2>15. Pushing a local repository to GitHub</h2>
+<p class="stamp">3:41:42</p>
+
+<p>Now the local work can be shared. The preparation steps:</p>
+<ol>
+  <li>Create an account on GitHub.</li>
+  <li>Update the global identity so it matches your GitHub email and username. The <code>--global</code> values are simply overwritten.</li>
+  <li>On GitHub, create a new repository. Whether it holds a README determines whether the remote already has a commit. GitHub calls the default branch <code>main</code>.</li>
+  <li>Create a <strong>personal access token</strong> under Settings &gt; Developer settings &gt; Personal access tokens &gt; classic. Copy it immediately and store it somewhere safe, because it is not shown again.</li>
+</ol>
+
+<p>Then connect the two sides:</p>
+<pre><code>git remote -v                              # confirm no remote yet
+git remote add origin "https://github.com/&lt;user&gt;/&lt;repo&gt;.git"
+git branch -m main                         # optional: match GitHub's branch name
+git push origin main</code></pre>
+
+<p><code>origin</code> is nothing more than the name for the destination where pushes should go, and <code>git remote -v</code> should show it once added. The first push asks you to authenticate: either sign in through the browser or paste the token. A less recommended option embeds the username and token directly into the remote URL, which the video mentions for restricted organizational setups but does not advise for normal use.</p>
+
+<p>The first push often fails. Two errors appear in sequence:</p>
+<pre class="err"><code>! [rejected] main -&gt; main (fetch first)
+! [rejected] main -&gt; main (non-fast-forward)</code></pre>
+
+<p>The remote repository already has a commit, the README created with the repository, which your local history does not contain. The fix is to integrate remote changes first:</p>
+<pre><code>git pull origin main</code></pre>
+
+<p>That can fail again with <code>refusing to merge unrelated histories</code>, because the local repository was created with <code>git init</code> while the remote started with its own commit. They share no common ancestor. Git will proceed if you confirm:</p>
+<pre><code>git pull origin main --allow-unrelated-histories
+git push origin main</code></pre>
+
+<p>Afterwards every file appears on GitHub. Note the branch detail: only the branch you pushed, <code>main</code>, travelled; <code>dev_1</code> stayed local until you push it too.</p>
+
+<h2>16. The clone-first workflow, and pull requests</h2>
+<p class="stamp">3:58:32</p>
+
+<p>The order above is the exception rather than the rule. In most real projects a repository exists on GitHub first, and you bring it down:</p>
+<pre><code>git clone &lt;repository-url&gt;</code></pre>
+
+<p>Git creates the folder, downloads the history, and <span class="hl">sets <code>origin</code> automatically</span>, so no <code>git remote add</code> is needed. Then the normal routine:</p>
+<pre><code>git switch -c feature_1
+# add files, stage, commit
+git push -u origin feature_1</code></pre>
+
+<p>Pushing a feature branch instead of <code>main</code> is good practice, because it lets the change be reviewed. GitHub responds to the push with a link to create a <strong>pull request</strong>: a request to merge your branch into the protected one. The page shows the diff, either split by side or unified, with a title and description. After review, merge the pull request, and GitHub offers to delete the now merged branch. The file you added appears on the main branch.</p>
+
+<p>The token is cached after the first successful authentication, so the prompts do not repeat. Revoking the token makes Git ask again, which is the right response.</p>
+
+<hr>
+
+<h2>Command cheat sheet</h2>
+
+<table>
+  <thead><tr><th>Task</th><th>Command</th></tr></thead>
+  <tbody>
+    <tr><td>Identify yourself</td><td><code>git config --global user.name "Name"</code> and <code>user.email "you@example.com"</code></td></tr>
+    <tr><td>Start a repository</td><td><code>git init</code></td></tr>
+    <tr><td>Check state</td><td><code>git status</code></td></tr>
+    <tr><td>Stage files</td><td><code>git add file.txt</code>, <code>git add .</code></td></tr>
+    <tr><td>Commit</td><td><code>git commit -m "message"</code></td></tr>
+    <tr><td>Readable history</td><td><code>git log --oneline</code></td></tr>
+    <tr><td>Latest commit on this branch</td><td>HEAD (shown in <code>git log</code>, <code>git reflog</code>, Git Graph)</td></tr>
+    <tr><td>Ignore files or folders</td><td><code>.gitignore</code> at repository root, <code>folder/</code> for a directory</td></tr>
+    <tr><td>Keep an empty folder</td><td><code>silver/.gitkeep</code> inside it</td></tr>
+    <tr><td>List / move / create branches</td><td><code>git branch</code>, <code>git switch master</code>, <code>git switch -c feature_1</code></td></tr>
+    <tr><td>Merge a branch into the current one</td><td><code>git merge feature_1 -m "merge feature_1"</code></td></tr>
+    <tr><td>Cancel a conflicted merge</td><td><code>git merge --abort</code></td></tr>
+    <tr><td>Finish a resolved conflict</td><td><code>git add .</code> then <code>git commit -m "conflict resolved"</code></td></tr>
+    <tr><td>Rebase onto another branch</td><td><code>git rebase master</code></td></tr>
+    <tr><td>Travel back</td><td><code>git reset --hard &lt;commit-id&gt;</code> or <code>git reset --hard HEAD~1</code></td></tr>
+    <tr><td>Inspect HEAD history</td><td><code>git reflog</code></td></tr>
+    <tr><td>Compare changes</td><td><code>git diff</code> and <code>git diff --staged</code></td></tr>
+    <tr><td>Apply one commit</td><td><code>git cherry-pick &lt;commit-id&gt;</code></td></tr>
+    <tr><td>Pause unfinished work</td><td><code>git stash push -m "message"</code>, <code>git stash list</code>, <code>git stash apply</code>, <code>git stash pop</code></td></tr>
+    <tr><td>Connect to GitHub</td><td><code>git remote add origin &lt;url&gt;</code>, <code>git remote -v</code></td></tr>
+    <tr><td>Send / receive</td><td><code>git push origin main</code>, <code>git pull origin main</code></td></tr>
+    <tr><td>Copy an existing repo locally</td><td><code>git clone &lt;url&gt;</code></td></tr>
+  </tbody>
+</table>
+
+<h2>What to practise first</h2>
+
+<p>The instructor closes with a sentiment that explains the order of this article: Git is a tool you love once you understand it and hate while you do not, and the only way through is repetition in a scratch repository. A reasonable sequence is to initialise an empty folder, commit a few text files, ignore one of them, branch twice, merge once cleanly and once on purpose into a conflict, then rebase instead of merging, recover a deleted file with reflog, and finally push the whole thing to a fresh GitHub repository. Every one of those steps is reversible in a local repository, which is exactly why the practice should happen there.</p>
+
+<footer>
+  <p>Article written from the video transcript of <strong>Complete Git and GitHub Tutorial For Data Engineers [2025]</strong> by Ansh Lamba. Chapter timestamps refer to that video. Prepared 24 December 2026.</p>
+</footer>
+</div>
+</body>
+</html>
